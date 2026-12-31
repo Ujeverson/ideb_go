@@ -1,83 +1,49 @@
-# ideb_insights
+# IDEB Insights — protótipo de análise de indicadores educacionais
 
-![Django Version](https://img.shields.io/badge/Django-4.x-brightgreen)
-![Python Version](https://img.shields.io/badge/Python-3.x-blue)
+Aplicação web didática para exploração de dados educacionais e demonstração de regressão supervisionada, com Django, Python e scikit-learn.
 
-## Descrição
+## Objetivo
 
-O **ideb_go** é uma aplicação web desenvolvida em Django que permite carregar dados (CSV/XLSX), manipulá-los usando Python, treinar modelos de Machine Learning (LLM) e visualizar os resultados em uma interface amigável. O projeto utiliza tecnologias como Bootstrap para o design responsivo e Plotly para gráficos interativos.
+Organizar dados tabulares, apoiar a exploração de indicadores escolares e investigar a previsão de valores numéricos de IDEB. O modelo implementado no código usa **KNeighborsRegressor**, não um classificador nem um modelo de linguagem.
 
-### Funcionalidades Principais
+## Estrutura
 
-- **Carregamento de Dados**: Importe arquivos CSV ou Excel para análise.
-- **Manipulação de Dados**: Use Python para processar e transformar os dados.
-- **Treinamento de Modelos**: Treine modelos de Machine Learning (ex.: KNN) usando scikit-learn.
-- **Visualização de Resultados**: Exiba gráficos, matriz de confusão, curvas ROC e Recall.
-- **Autenticação**: Sistema de login/logout com permissões granulares.
-- **Interface Responsiva**: Design moderno baseado no template [Bootstrap Blog](https://getbootstrap.com.br/docs/4.1/examples/blog/).
+| Componente | Finalidade |
+|---|---|
+| `insights/` | Importação, visualização e análise de dados; funções de regressão KNN |
+| `training/` | Estrutura inicial de funcionalidades de treinamento |
+| `accounts/` e `people/` | Componentes de usuários e acesso |
+| `core/` | Recursos compartilhados |
+| `ideb_go/` | Configuração do projeto Django |
+| `uploads/` | Arquivos históricos de divulgação de escolas de Goiás (2023) |
+| `requirements.txt` | Dependências existentes |
 
-### Estrutura do Projeto
+## Tecnologias
 
-- **`insights`**: App principal para carregar, processar e visualizar dados.
-- **`admin`**: Interface administrativa personalizada com CRUD e tabelas dinâmicas.
-- **`core`**: App para funcionalidades compartilhadas, como autenticação e templates base.
-- **`ia`**: App dedicada ao treinamento de modelos de IA e visualização dos resultados.
+Python, Django 4.2, pandas, scikit-learn, matplotlib, seaborn, Plotly e SQLite (ambiente de desenvolvimento).
 
-### Tecnologias Utilizadas
+## Como executar localmente
 
-- **Backend**: Django, Django REST Framework
-- **Frontend**: HTML, CSS, JavaScript, Bootstrap
-- **Banco de Dados**: SQLite (padrão), PostgreSQL (opcional)
-- **Machine Learning**: scikit-learn, Plotly, joblib
-- **API de IA**: Groq API com modelo Gemma2-9B-IT
+```bash
+git clone https://github.com/Ujeverson/ideb_go.git
+cd ideb_go
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
 
-### Como Executar o Projeto
+Acesse `http://127.0.0.1:8000/`. A configuração existente é destinada ao desenvolvimento local. Antes de disponibilizar publicamente, configure a chave secreta por variável de ambiente, desative DEBUG, revise os arquivos de upload e permissões, e faça uma avaliação de segurança.
 
-1. Clone o repositório:
-   ```bash
-   git clone https://github.com/seu-usuario/ideb_insights.git
-   cd ideb_insights
-2. Crie e ative um ambiente virtual:
-    ```bash
-        python -m venv venv
-        # No Windows:
-        venv\Scripts\activate
-        # No Linux/Mac:
-        source venv/bin/activate
-    ```
+## Dados e interpretação
 
-3. Instale as dependências:
-    ```
-    pip install -r requirements.txt
-    ```
-4. Execute as migrações do banco de dados:
-    ````
-    python manage.py migrate
-    ````
+A fonte de referência para resultados e metodologia do IDEB é o [INEP — IDEB](https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb). Antes de usar os CSVs históricos, confirme o esquema, o recorte e os termos de disponibilização da fonte.
 
-5. Crie um superusuário:
-    ````
-    python manage.py createsuperuser
-    ````
-6. Inicie o servidor de desenvolvimento:
-    ````
-    python manage.py runserver
-    ````
-7. Acesse a aplicação em http://127.0.0.1:8000/.
-   
-### Contribuições
-Contribuições são bem-vindas! Siga as diretrizes abaixo:
+As métricas de regressão utilizadas no código incluem MSE e R². Não são apresentadas aqui como resultados validados externamente. Para uso científico, é necessário definir uma divisão adequada (por escola, ou por período, conforme a pergunta), ajustar transformações apenas no treino e documentar os resultados.
 
-Faça um fork do repositório.
+**Status:** protótipo acadêmico em desenvolvimento, sem validação externa ou implantação de produção demonstrada nesta revisão.
 
-Crie uma branch para sua feature (````git checkout -b feature/nome-da-feature````).
-
-Faça commit das suas alterações (````git commit -m 'Adiciona nova feature'````).
-
-Envie para o repositório remoto (````git push origin feature/nome-da-feature````).
-
-Abra um Pull Request.
-
-#### Licença
-Este projeto está licenciado sob a MIT License . Consulte o arquivo LICENSE para mais detalhes. 
-  
+Documentação revisada com apoio de IA generativa; código e dados originais preservados.
